@@ -304,7 +304,7 @@ jobs:
           cp -r /tmp/odin-vendor/Binaries/odin/. uefi-odin/Binaries/odin/
           mkdir -p out/odin/uefi-odin
           cp -a /tmp/muuefi-odin/. out/odin/uefi-odin/
-          ./unixnu build firmware -D "$GITHUB_WORKSPACE/device" --uefi "$GITHUB_WORKSPACE/uefi-odin"
+          UNIXNU_UEFI="$GITHUB_WORKSPACE/uefi-odin" ./unixnu build firmware -D "$GITHUB_WORKSPACE/device" --uefi "$GITHUB_WORKSPACE/uefi-odin"
 
       - name: Report the runner toolchain
         run: |
