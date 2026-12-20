@@ -200,6 +200,7 @@ jobs:
             out/*/kernel/**
             out/*/payload/**
             out/*/logs/**
+            out/*/tree/build/xnu-*/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837*
           if-no-files-found: error
           retention-days: 7
 
