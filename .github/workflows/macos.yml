@@ -98,6 +98,29 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Materialize private odin vendor firmware inputs from secrets
+        if: contains(inputs.defconfig, 'odin_modern_defconfig')
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          python3 - <<'PY'
+          import os,json,base64,lzma,hashlib,tarfile,io
+          from pathlib import Path
+          d=json.loads(os.environ['ALL_SECRETS'])
+          names=sorted(k for k in d if k.startswith('ODIN_BIN_'))
+          assert len(names)==83, len(names)
+          blob=base64.b64decode(''.join(d[k] for k in names))
+          assert hashlib.sha256(blob).hexdigest()=='8163780294b607c7310d762aef9a37cc554126150d7033b70326deacf38e4e80'
+          tgz=lzma.decompress(blob)
+          dest=Path('/tmp/odin-vendor'); dest.mkdir(exist_ok=True)
+          with tarfile.open(fileobj=io.BytesIO(tgz),mode='r:gz') as t: t.extractall(dest)
+          b=dest/'Binaries/odin'; files=list(b.rglob('*'))
+          mh=hashlib.sha256((b/'manifest.json').read_bytes()).hexdigest()
+          assert mh=='0d1013d17abc65eb73e98b02f30fa732eb015814424350965fca6a40a6ba7fba', mh
+          assert (b/'manifest.json').is_file()
+          print('materialized vendor inputs: files',sum(1 for p in files if p.is_file()),'manifest',mh)
+          PY
+
       - name: Report the runner toolchain
         run: |
           sw_vers
