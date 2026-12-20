@@ -98,98 +98,179 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Materialize private odin vendor firmware inputs from secrets
-        if: contains(inputs.defconfig, 'odin_modern_defconfig')
+      - name: Materialize vendor chunk 1 of 21
         env:
-          ODIN_BIN_00: ${{ secrets.ODIN_BIN_00 }}
-          ODIN_BIN_01: ${{ secrets.ODIN_BIN_01 }}
-          ODIN_BIN_02: ${{ secrets.ODIN_BIN_02 }}
-          ODIN_BIN_03: ${{ secrets.ODIN_BIN_03 }}
-          ODIN_BIN_04: ${{ secrets.ODIN_BIN_04 }}
-          ODIN_BIN_05: ${{ secrets.ODIN_BIN_05 }}
-          ODIN_BIN_06: ${{ secrets.ODIN_BIN_06 }}
-          ODIN_BIN_07: ${{ secrets.ODIN_BIN_07 }}
-          ODIN_BIN_08: ${{ secrets.ODIN_BIN_08 }}
-          ODIN_BIN_09: ${{ secrets.ODIN_BIN_09 }}
-          ODIN_BIN_10: ${{ secrets.ODIN_BIN_10 }}
-          ODIN_BIN_11: ${{ secrets.ODIN_BIN_11 }}
-          ODIN_BIN_12: ${{ secrets.ODIN_BIN_12 }}
-          ODIN_BIN_13: ${{ secrets.ODIN_BIN_13 }}
-          ODIN_BIN_14: ${{ secrets.ODIN_BIN_14 }}
-          ODIN_BIN_15: ${{ secrets.ODIN_BIN_15 }}
-          ODIN_BIN_16: ${{ secrets.ODIN_BIN_16 }}
-          ODIN_BIN_17: ${{ secrets.ODIN_BIN_17 }}
-          ODIN_BIN_18: ${{ secrets.ODIN_BIN_18 }}
-          ODIN_BIN_19: ${{ secrets.ODIN_BIN_19 }}
-          ODIN_BIN_20: ${{ secrets.ODIN_BIN_20 }}
-          ODIN_BIN_21: ${{ secrets.ODIN_BIN_21 }}
-          ODIN_BIN_22: ${{ secrets.ODIN_BIN_22 }}
-          ODIN_BIN_23: ${{ secrets.ODIN_BIN_23 }}
-          ODIN_BIN_24: ${{ secrets.ODIN_BIN_24 }}
-          ODIN_BIN_25: ${{ secrets.ODIN_BIN_25 }}
-          ODIN_BIN_26: ${{ secrets.ODIN_BIN_26 }}
-          ODIN_BIN_27: ${{ secrets.ODIN_BIN_27 }}
-          ODIN_BIN_28: ${{ secrets.ODIN_BIN_28 }}
-          ODIN_BIN_29: ${{ secrets.ODIN_BIN_29 }}
-          ODIN_BIN_30: ${{ secrets.ODIN_BIN_30 }}
-          ODIN_BIN_31: ${{ secrets.ODIN_BIN_31 }}
-          ODIN_BIN_32: ${{ secrets.ODIN_BIN_32 }}
-          ODIN_BIN_33: ${{ secrets.ODIN_BIN_33 }}
-          ODIN_BIN_34: ${{ secrets.ODIN_BIN_34 }}
-          ODIN_BIN_35: ${{ secrets.ODIN_BIN_35 }}
-          ODIN_BIN_36: ${{ secrets.ODIN_BIN_36 }}
-          ODIN_BIN_37: ${{ secrets.ODIN_BIN_37 }}
-          ODIN_BIN_38: ${{ secrets.ODIN_BIN_38 }}
-          ODIN_BIN_39: ${{ secrets.ODIN_BIN_39 }}
-          ODIN_BIN_40: ${{ secrets.ODIN_BIN_40 }}
-          ODIN_BIN_41: ${{ secrets.ODIN_BIN_41 }}
-          ODIN_BIN_42: ${{ secrets.ODIN_BIN_42 }}
-          ODIN_BIN_43: ${{ secrets.ODIN_BIN_43 }}
-          ODIN_BIN_44: ${{ secrets.ODIN_BIN_44 }}
-          ODIN_BIN_45: ${{ secrets.ODIN_BIN_45 }}
-          ODIN_BIN_46: ${{ secrets.ODIN_BIN_46 }}
-          ODIN_BIN_47: ${{ secrets.ODIN_BIN_47 }}
-          ODIN_BIN_48: ${{ secrets.ODIN_BIN_48 }}
-          ODIN_BIN_49: ${{ secrets.ODIN_BIN_49 }}
-          ODIN_BIN_50: ${{ secrets.ODIN_BIN_50 }}
-          ODIN_BIN_51: ${{ secrets.ODIN_BIN_51 }}
-          ODIN_BIN_52: ${{ secrets.ODIN_BIN_52 }}
-          ODIN_BIN_53: ${{ secrets.ODIN_BIN_53 }}
-          ODIN_BIN_54: ${{ secrets.ODIN_BIN_54 }}
-          ODIN_BIN_55: ${{ secrets.ODIN_BIN_55 }}
-          ODIN_BIN_56: ${{ secrets.ODIN_BIN_56 }}
-          ODIN_BIN_57: ${{ secrets.ODIN_BIN_57 }}
-          ODIN_BIN_58: ${{ secrets.ODIN_BIN_58 }}
-          ODIN_BIN_59: ${{ secrets.ODIN_BIN_59 }}
-          ODIN_BIN_60: ${{ secrets.ODIN_BIN_60 }}
-          ODIN_BIN_61: ${{ secrets.ODIN_BIN_61 }}
-          ODIN_BIN_62: ${{ secrets.ODIN_BIN_62 }}
-          ODIN_BIN_63: ${{ secrets.ODIN_BIN_63 }}
-          ODIN_BIN_64: ${{ secrets.ODIN_BIN_64 }}
-          ODIN_BIN_65: ${{ secrets.ODIN_BIN_65 }}
-          ODIN_BIN_66: ${{ secrets.ODIN_BIN_66 }}
-          ODIN_BIN_67: ${{ secrets.ODIN_BIN_67 }}
-          ODIN_BIN_68: ${{ secrets.ODIN_BIN_68 }}
-          ODIN_BIN_69: ${{ secrets.ODIN_BIN_69 }}
-          ODIN_BIN_70: ${{ secrets.ODIN_BIN_70 }}
-          ODIN_BIN_71: ${{ secrets.ODIN_BIN_71 }}
-          ODIN_BIN_72: ${{ secrets.ODIN_BIN_72 }}
-          ODIN_BIN_73: ${{ secrets.ODIN_BIN_73 }}
-          ODIN_BIN_74: ${{ secrets.ODIN_BIN_74 }}
-          ODIN_BIN_75: ${{ secrets.ODIN_BIN_75 }}
-          ODIN_BIN_76: ${{ secrets.ODIN_BIN_76 }}
-          ODIN_BIN_77: ${{ secrets.ODIN_BIN_77 }}
-          ODIN_BIN_78: ${{ secrets.ODIN_BIN_78 }}
-          ODIN_BIN_79: ${{ secrets.ODIN_BIN_79 }}
-          ODIN_BIN_80: ${{ secrets.ODIN_BIN_80 }}
-          ODIN_BIN_81: ${{ secrets.ODIN_BIN_81 }}
-          ODIN_BIN_82: ${{ secrets.ODIN_BIN_82 }}
+          C0: ${{ secrets.ODIN_BIN_00 }}
+          C1: ${{ secrets.ODIN_BIN_01 }}
+          C2: ${{ secrets.ODIN_BIN_02 }}
+          C3: ${{ secrets.ODIN_BIN_03 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" > /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 2 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_04 }}
+          C1: ${{ secrets.ODIN_BIN_05 }}
+          C2: ${{ secrets.ODIN_BIN_06 }}
+          C3: ${{ secrets.ODIN_BIN_07 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 3 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_08 }}
+          C1: ${{ secrets.ODIN_BIN_09 }}
+          C2: ${{ secrets.ODIN_BIN_10 }}
+          C3: ${{ secrets.ODIN_BIN_11 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 4 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_12 }}
+          C1: ${{ secrets.ODIN_BIN_13 }}
+          C2: ${{ secrets.ODIN_BIN_14 }}
+          C3: ${{ secrets.ODIN_BIN_15 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 5 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_16 }}
+          C1: ${{ secrets.ODIN_BIN_17 }}
+          C2: ${{ secrets.ODIN_BIN_18 }}
+          C3: ${{ secrets.ODIN_BIN_19 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 6 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_20 }}
+          C1: ${{ secrets.ODIN_BIN_21 }}
+          C2: ${{ secrets.ODIN_BIN_22 }}
+          C3: ${{ secrets.ODIN_BIN_23 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 7 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_24 }}
+          C1: ${{ secrets.ODIN_BIN_25 }}
+          C2: ${{ secrets.ODIN_BIN_26 }}
+          C3: ${{ secrets.ODIN_BIN_27 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 8 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_28 }}
+          C1: ${{ secrets.ODIN_BIN_29 }}
+          C2: ${{ secrets.ODIN_BIN_30 }}
+          C3: ${{ secrets.ODIN_BIN_31 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 9 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_32 }}
+          C1: ${{ secrets.ODIN_BIN_33 }}
+          C2: ${{ secrets.ODIN_BIN_34 }}
+          C3: ${{ secrets.ODIN_BIN_35 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 10 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_36 }}
+          C1: ${{ secrets.ODIN_BIN_37 }}
+          C2: ${{ secrets.ODIN_BIN_38 }}
+          C3: ${{ secrets.ODIN_BIN_39 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 11 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_40 }}
+          C1: ${{ secrets.ODIN_BIN_41 }}
+          C2: ${{ secrets.ODIN_BIN_42 }}
+          C3: ${{ secrets.ODIN_BIN_43 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 12 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_44 }}
+          C1: ${{ secrets.ODIN_BIN_45 }}
+          C2: ${{ secrets.ODIN_BIN_46 }}
+          C3: ${{ secrets.ODIN_BIN_47 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 13 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_48 }}
+          C1: ${{ secrets.ODIN_BIN_49 }}
+          C2: ${{ secrets.ODIN_BIN_50 }}
+          C3: ${{ secrets.ODIN_BIN_51 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 14 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_52 }}
+          C1: ${{ secrets.ODIN_BIN_53 }}
+          C2: ${{ secrets.ODIN_BIN_54 }}
+          C3: ${{ secrets.ODIN_BIN_55 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 15 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_56 }}
+          C1: ${{ secrets.ODIN_BIN_57 }}
+          C2: ${{ secrets.ODIN_BIN_58 }}
+          C3: ${{ secrets.ODIN_BIN_59 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 16 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_60 }}
+          C1: ${{ secrets.ODIN_BIN_61 }}
+          C2: ${{ secrets.ODIN_BIN_62 }}
+          C3: ${{ secrets.ODIN_BIN_63 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 17 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_64 }}
+          C1: ${{ secrets.ODIN_BIN_65 }}
+          C2: ${{ secrets.ODIN_BIN_66 }}
+          C3: ${{ secrets.ODIN_BIN_67 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 18 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_68 }}
+          C1: ${{ secrets.ODIN_BIN_69 }}
+          C2: ${{ secrets.ODIN_BIN_70 }}
+          C3: ${{ secrets.ODIN_BIN_71 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 19 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_72 }}
+          C1: ${{ secrets.ODIN_BIN_73 }}
+          C2: ${{ secrets.ODIN_BIN_74 }}
+          C3: ${{ secrets.ODIN_BIN_75 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 20 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_76 }}
+          C1: ${{ secrets.ODIN_BIN_77 }}
+          C2: ${{ secrets.ODIN_BIN_78 }}
+          C3: ${{ secrets.ODIN_BIN_79 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2""$C3" >> /tmp/odin-vendor.b64
+      - name: Materialize vendor chunk 21 of 21
+        env:
+          C0: ${{ secrets.ODIN_BIN_80 }}
+          C1: ${{ secrets.ODIN_BIN_81 }}
+          C2: ${{ secrets.ODIN_BIN_82 }}
+        run: |
+          printf '%s' "$C0""$C1""$C2" >> /tmp/odin-vendor.b64
+      - name: Decode and verify private odin vendor firmware inputs
         run: |
           python3 - <<'PY'
           import os,base64,lzma,hashlib,tarfile,io
           from pathlib import Path
-          names=['ODIN_BIN_%02d'%i for i in range(83)]
-          blob=base64.b64decode(''.join(os.environ[k] for k in names))
+          blob=base64.b64decode(Path('/tmp/odin-vendor.b64').read_bytes())
           assert hashlib.sha256(blob).hexdigest()=='8163780294b607c7310d762aef9a37cc554126150d7033b70326deacf38e4e80'
           tgz=lzma.decompress(blob)
           dest=Path('/tmp/odin-vendor'); dest.mkdir(exist_ok=True)
