@@ -29,6 +29,7 @@ on:
         options:
           - kernel
           - kernel payload
+          - kernel payload firmware
           - kernel userdata
           - kernel userdata payload
         default: kernel userdata
@@ -280,6 +281,28 @@ jobs:
           assert mh=='0d1013d17abc65eb73e98b02f30fa732eb015814424350965fca6a40a6ba7fba', mh
           print('materialized vendor inputs: files',sum(1 for p in files if p.is_file()),'manifest',mh)
           PY
+
+      - uses: actions/checkout@v4
+        if: contains(inputs.steps, 'firmware')
+        with:
+          repository: none24smu/uefi-zeta
+          ref: zeta
+          path: uefi-odin
+          submodules: recursive
+
+      - name: Build odin UEFI firmware experiment
+        if: contains(inputs.steps, 'firmware')
+        run: |
+          set -euxo pipefail
+          git clone --quiet --depth 1 https://github.com/qine233/muuefi-odin.git /tmp/muuefi-odin
+          mkdir -p uefi-odin/Platforms/Xiaomi uefi-odin/Silicium-ACPI/Platforms/Xiaomi
+          cp -r /tmp/muuefi-odin/Platforms/Xiaomi/odinPkg uefi-odin/Platforms/Xiaomi/
+          cp -r /tmp/muuefi-odin/ACPI/Platforms/Xiaomi/odin uefi-odin/Silicium-ACPI/Platforms/Xiaomi/
+          cp -r /tmp/muuefi-odin/BootShim/. uefi-odin/BootShim/
+          cp -r /tmp/muuefi-odin/Resources/. uefi-odin/Resources/
+          mkdir -p uefi-odin/Binaries/odin
+          cp -r /tmp/odin-vendor/Binaries/odin/. uefi-odin/Binaries/odin/
+          ./unixnu build firmware --uefi "$GITHUB_WORKSPACE/uefi-odin"
 
       - name: Report the runner toolchain
         run: |
