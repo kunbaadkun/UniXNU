@@ -302,7 +302,7 @@ jobs:
           cp -r /tmp/muuefi-odin/Resources/. uefi-odin/Resources/
           mkdir -p uefi-odin/Binaries/odin
           cp -r /tmp/odin-vendor/Binaries/odin/. uefi-odin/Binaries/odin/
-          ./unixnu build firmware --uefi "$GITHUB_WORKSPACE/uefi-odin"
+          ./unixnu build firmware -D "$GITHUB_WORKSPACE/device" --uefi "$GITHUB_WORKSPACE/uefi-odin"
 
       - name: Report the runner toolchain
         run: |
