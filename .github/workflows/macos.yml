@@ -302,6 +302,8 @@ jobs:
           cp -r /tmp/muuefi-odin/Resources/. uefi-odin/Resources/
           mkdir -p uefi-odin/Binaries/odin
           cp -r /tmp/odin-vendor/Binaries/odin/. uefi-odin/Binaries/odin/
+          brew install cmake ninja unifdef llvm mtools dtc lld
+          export PATH="$(brew --prefix llvm)/bin:$(brew --prefix lld)/bin:$PATH"
           mkdir -p out/odin/uefi-odin
           cp -a /tmp/muuefi-odin/. out/odin/uefi-odin/
           UNIXNU_DEVICE="$GITHUB_WORKSPACE/device" UNIXNU_UEFI="$GITHUB_WORKSPACE/uefi-odin" ./unixnu build firmware -D "$GITHUB_WORKSPACE/device" --uefi "$GITHUB_WORKSPACE/uefi-odin"
