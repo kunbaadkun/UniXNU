@@ -101,15 +101,95 @@ jobs:
       - name: Materialize private odin vendor firmware inputs from secrets
         if: contains(inputs.defconfig, 'odin_modern_defconfig')
         env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
+          ODIN_BIN_00: ${{ secrets.ODIN_BIN_00 }}
+          ODIN_BIN_01: ${{ secrets.ODIN_BIN_01 }}
+          ODIN_BIN_02: ${{ secrets.ODIN_BIN_02 }}
+          ODIN_BIN_03: ${{ secrets.ODIN_BIN_03 }}
+          ODIN_BIN_04: ${{ secrets.ODIN_BIN_04 }}
+          ODIN_BIN_05: ${{ secrets.ODIN_BIN_05 }}
+          ODIN_BIN_06: ${{ secrets.ODIN_BIN_06 }}
+          ODIN_BIN_07: ${{ secrets.ODIN_BIN_07 }}
+          ODIN_BIN_08: ${{ secrets.ODIN_BIN_08 }}
+          ODIN_BIN_09: ${{ secrets.ODIN_BIN_09 }}
+          ODIN_BIN_10: ${{ secrets.ODIN_BIN_10 }}
+          ODIN_BIN_11: ${{ secrets.ODIN_BIN_11 }}
+          ODIN_BIN_12: ${{ secrets.ODIN_BIN_12 }}
+          ODIN_BIN_13: ${{ secrets.ODIN_BIN_13 }}
+          ODIN_BIN_14: ${{ secrets.ODIN_BIN_14 }}
+          ODIN_BIN_15: ${{ secrets.ODIN_BIN_15 }}
+          ODIN_BIN_16: ${{ secrets.ODIN_BIN_16 }}
+          ODIN_BIN_17: ${{ secrets.ODIN_BIN_17 }}
+          ODIN_BIN_18: ${{ secrets.ODIN_BIN_18 }}
+          ODIN_BIN_19: ${{ secrets.ODIN_BIN_19 }}
+          ODIN_BIN_20: ${{ secrets.ODIN_BIN_20 }}
+          ODIN_BIN_21: ${{ secrets.ODIN_BIN_21 }}
+          ODIN_BIN_22: ${{ secrets.ODIN_BIN_22 }}
+          ODIN_BIN_23: ${{ secrets.ODIN_BIN_23 }}
+          ODIN_BIN_24: ${{ secrets.ODIN_BIN_24 }}
+          ODIN_BIN_25: ${{ secrets.ODIN_BIN_25 }}
+          ODIN_BIN_26: ${{ secrets.ODIN_BIN_26 }}
+          ODIN_BIN_27: ${{ secrets.ODIN_BIN_27 }}
+          ODIN_BIN_28: ${{ secrets.ODIN_BIN_28 }}
+          ODIN_BIN_29: ${{ secrets.ODIN_BIN_29 }}
+          ODIN_BIN_30: ${{ secrets.ODIN_BIN_30 }}
+          ODIN_BIN_31: ${{ secrets.ODIN_BIN_31 }}
+          ODIN_BIN_32: ${{ secrets.ODIN_BIN_32 }}
+          ODIN_BIN_33: ${{ secrets.ODIN_BIN_33 }}
+          ODIN_BIN_34: ${{ secrets.ODIN_BIN_34 }}
+          ODIN_BIN_35: ${{ secrets.ODIN_BIN_35 }}
+          ODIN_BIN_36: ${{ secrets.ODIN_BIN_36 }}
+          ODIN_BIN_37: ${{ secrets.ODIN_BIN_37 }}
+          ODIN_BIN_38: ${{ secrets.ODIN_BIN_38 }}
+          ODIN_BIN_39: ${{ secrets.ODIN_BIN_39 }}
+          ODIN_BIN_40: ${{ secrets.ODIN_BIN_40 }}
+          ODIN_BIN_41: ${{ secrets.ODIN_BIN_41 }}
+          ODIN_BIN_42: ${{ secrets.ODIN_BIN_42 }}
+          ODIN_BIN_43: ${{ secrets.ODIN_BIN_43 }}
+          ODIN_BIN_44: ${{ secrets.ODIN_BIN_44 }}
+          ODIN_BIN_45: ${{ secrets.ODIN_BIN_45 }}
+          ODIN_BIN_46: ${{ secrets.ODIN_BIN_46 }}
+          ODIN_BIN_47: ${{ secrets.ODIN_BIN_47 }}
+          ODIN_BIN_48: ${{ secrets.ODIN_BIN_48 }}
+          ODIN_BIN_49: ${{ secrets.ODIN_BIN_49 }}
+          ODIN_BIN_50: ${{ secrets.ODIN_BIN_50 }}
+          ODIN_BIN_51: ${{ secrets.ODIN_BIN_51 }}
+          ODIN_BIN_52: ${{ secrets.ODIN_BIN_52 }}
+          ODIN_BIN_53: ${{ secrets.ODIN_BIN_53 }}
+          ODIN_BIN_54: ${{ secrets.ODIN_BIN_54 }}
+          ODIN_BIN_55: ${{ secrets.ODIN_BIN_55 }}
+          ODIN_BIN_56: ${{ secrets.ODIN_BIN_56 }}
+          ODIN_BIN_57: ${{ secrets.ODIN_BIN_57 }}
+          ODIN_BIN_58: ${{ secrets.ODIN_BIN_58 }}
+          ODIN_BIN_59: ${{ secrets.ODIN_BIN_59 }}
+          ODIN_BIN_60: ${{ secrets.ODIN_BIN_60 }}
+          ODIN_BIN_61: ${{ secrets.ODIN_BIN_61 }}
+          ODIN_BIN_62: ${{ secrets.ODIN_BIN_62 }}
+          ODIN_BIN_63: ${{ secrets.ODIN_BIN_63 }}
+          ODIN_BIN_64: ${{ secrets.ODIN_BIN_64 }}
+          ODIN_BIN_65: ${{ secrets.ODIN_BIN_65 }}
+          ODIN_BIN_66: ${{ secrets.ODIN_BIN_66 }}
+          ODIN_BIN_67: ${{ secrets.ODIN_BIN_67 }}
+          ODIN_BIN_68: ${{ secrets.ODIN_BIN_68 }}
+          ODIN_BIN_69: ${{ secrets.ODIN_BIN_69 }}
+          ODIN_BIN_70: ${{ secrets.ODIN_BIN_70 }}
+          ODIN_BIN_71: ${{ secrets.ODIN_BIN_71 }}
+          ODIN_BIN_72: ${{ secrets.ODIN_BIN_72 }}
+          ODIN_BIN_73: ${{ secrets.ODIN_BIN_73 }}
+          ODIN_BIN_74: ${{ secrets.ODIN_BIN_74 }}
+          ODIN_BIN_75: ${{ secrets.ODIN_BIN_75 }}
+          ODIN_BIN_76: ${{ secrets.ODIN_BIN_76 }}
+          ODIN_BIN_77: ${{ secrets.ODIN_BIN_77 }}
+          ODIN_BIN_78: ${{ secrets.ODIN_BIN_78 }}
+          ODIN_BIN_79: ${{ secrets.ODIN_BIN_79 }}
+          ODIN_BIN_80: ${{ secrets.ODIN_BIN_80 }}
+          ODIN_BIN_81: ${{ secrets.ODIN_BIN_81 }}
+          ODIN_BIN_82: ${{ secrets.ODIN_BIN_82 }}
         run: |
           python3 - <<'PY'
-          import os,json,base64,lzma,hashlib,tarfile,io
+          import os,base64,lzma,hashlib,tarfile,io
           from pathlib import Path
-          d=json.loads(os.environ['ALL_SECRETS'])
-          names=sorted(k for k in d if k.startswith('ODIN_BIN_'))
-          assert len(names)==83, len(names)
-          blob=base64.b64decode(''.join(d[k] for k in names))
+          names=['ODIN_BIN_%02d'%i for i in range(83)]
+          blob=base64.b64decode(''.join(os.environ[k] for k in names))
           assert hashlib.sha256(blob).hexdigest()=='8163780294b607c7310d762aef9a37cc554126150d7033b70326deacf38e4e80'
           tgz=lzma.decompress(blob)
           dest=Path('/tmp/odin-vendor'); dest.mkdir(exist_ok=True)
@@ -117,7 +197,6 @@ jobs:
           b=dest/'Binaries/odin'; files=list(b.rglob('*'))
           mh=hashlib.sha256((b/'manifest.json').read_bytes()).hexdigest()
           assert mh=='0d1013d17abc65eb73e98b02f30fa732eb015814424350965fca6a40a6ba7fba', mh
-          assert (b/'manifest.json').is_file()
           print('materialized vendor inputs: files',sum(1 for p in files if p.is_file()),'manifest',mh)
           PY
 
