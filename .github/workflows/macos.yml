@@ -164,6 +164,12 @@ jobs:
           if [ -n "$IPSW_URL" ]; then args+=(--ipsw "$IPSW_URL"); fi
           ./unixnu build kernel "${args[@]}"
 
+      - name: Stage odin built kernel for payload
+        if: contains(inputs.steps, 'payload')
+        run: |
+          mkdir -p out/odin/kernel
+          cp out/odin/tree/build/xnu-12377.121.6/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837 out/odin/kernel/kernel.macho
+
       - name: Build userdata
         if: contains(inputs.steps, 'userdata')
         env:
