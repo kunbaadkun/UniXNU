@@ -318,6 +318,21 @@ jobs:
             uefi-odin/Build/odinPkg/DEBUG_CLANGPDB/FV/**/*
           if-no-files-found: error
 
+      - name: Decode private odin vendor base DTB
+        if: contains(inputs.defconfig, 'odin_modern_defconfig')
+        env:
+          DTB0: ${{ secrets.ODIN_DTB_00 }}
+          DTB1: ${{ secrets.ODIN_DTB_01 }}
+        run: |
+          python3 - <<'PY'
+          import os,base64,lzma,hashlib
+          from pathlib import Path
+          x=lzma.decompress(base64.b64decode(os.environ['DTB0']+os.environ['DTB1']))
+          assert hashlib.sha256(x).hexdigest()=='48cc079cdf347a7281a9c819f3857f4a1e46e9e7155715faece78736460d2696'
+          Path('/tmp/odin-vendor-base.dtb').write_bytes(x)
+          print('vendor base DTB ready:',len(x),hashlib.sha256(x).hexdigest())
+          PY
+
       - name: Report the runner toolchain
         run: |
           sw_vers
