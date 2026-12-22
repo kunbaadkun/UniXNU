@@ -307,15 +307,14 @@ jobs:
           cp -r /tmp/muuefi-odin/Resources/. uefi-odin/Resources/
           mkdir -p uefi-odin/Binaries/odin
           cp -r /tmp/odin-vendor/Binaries/odin/. uefi-odin/Binaries/odin/
-          LLVM_BIN="$(brew --prefix llvm@20 2>/dev/null || true)"
-          if [ -x "$LLVM_BIN/bin/lld-link" ]; then
-            echo "using preinstalled LLVM at $LLVM_BIN"
-            brew install cmake ninja unifdef mtools dtc
-          else
-            brew install cmake ninja unifdef llvm mtools dtc lld
-            LLVM_BIN="$(brew --prefix llvm)"
+          LLVM_BIN="$(brew --prefix llvm@20)"
+          LLD_BIN="$(brew --prefix lld@20 2>/dev/null || true)"
+          if [ ! -x "$LLD_BIN/bin/lld-link" ]; then
+            brew install lld@20
+            LLD_BIN="$(brew --prefix lld@20)"
           fi
-          export PATH="$LLVM_BIN/bin:$(brew --prefix lld 2>/dev/null || echo /usr/bin)/bin:$PATH"
+          brew install cmake ninja unifdef mtools dtc
+          export PATH="$LLVM_BIN/bin:$LLD_BIN/bin:$PATH"
           mkdir -p out/odin/uefi-odin
           cp -a /tmp/muuefi-odin/. out/odin/uefi-odin/
           UNIXNU_DEVICE="$GITHUB_WORKSPACE/device" UNIXNU_UEFI="$GITHUB_WORKSPACE/uefi-odin" ./unixnu build firmware -D "$GITHUB_WORKSPACE/device" --uefi "$GITHUB_WORKSPACE/uefi-odin"
@@ -355,15 +354,15 @@ jobs:
 
       - name: Install host tools
         run: |
-          LLVM_HOME="$(brew --prefix llvm@20 2>/dev/null || true)"
-          if [ -x "$LLVM_HOME/bin/lld-link" ]; then
-            echo "using preinstalled LLVM at $LLVM_HOME"
-            brew install cmake ninja unifdef mtools dtc
-          else
-            brew install cmake ninja unifdef llvm mtools dtc
-            LLVM_HOME="$(brew --prefix llvm)"
+          LLVM_BIN="$(brew --prefix llvm@20)"
+          LLD_BIN="$(brew --prefix lld@20 2>/dev/null || true)"
+          if [ ! -x "$LLD_BIN/bin/lld-link" ]; then
+            brew install lld@20
+            LLD_BIN="$(brew --prefix lld@20)"
           fi
-          echo "$LLVM_HOME/bin" >> "$GITHUB_PATH"
+          brew install cmake ninja unifdef mtools dtc
+          echo "$LLVM_BIN/bin" >> "$GITHUB_PATH"
+          echo "$LLD_BIN/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"
 
       - name: Verify the host tools
