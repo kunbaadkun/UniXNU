@@ -10,6 +10,8 @@ on:
           - macos-latest
           - macos-26-intel
           - macos-26
+          - macos-15
+          - macos-15-intel
         default: macos-latest
       device_repository:
         description: Device repository as owner/name
