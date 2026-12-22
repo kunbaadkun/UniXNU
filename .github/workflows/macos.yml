@@ -296,6 +296,10 @@ jobs:
           set -euxo pipefail
           git clone --quiet https://github.com/qine233/muuefi-odin.git /tmp/muuefi-odin
           git -C /tmp/muuefi-odin checkout --quiet 42e726c3d8493e13ec6c2666b0d84bf17a99c60c
+          git clone --quiet --depth 1 https://github.com/UniXNU/UniXNU.git /tmp/unixnu-main
+          git clone --quiet --depth 1 https://github.com/UniXNU/DarwinBoot.git /tmp/darwinboot
+          cp -a /tmp/unixnu-main/package/UniXNUPkg uefi-odin/UniXNUPkg
+          cp -a /tmp/darwinboot/DarwinBootPkg uefi-odin/DarwinBootPkg
           mkdir -p uefi-odin/Platforms/Xiaomi uefi-odin/Silicium-ACPI/Platforms/Xiaomi
           cp -r /tmp/muuefi-odin/Platforms/Xiaomi/odinPkg uefi-odin/Platforms/Xiaomi/
           cp -r /tmp/muuefi-odin/ACPI/Platforms/Xiaomi/odin uefi-odin/Silicium-ACPI/Platforms/Xiaomi/
