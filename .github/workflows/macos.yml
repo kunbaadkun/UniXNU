@@ -294,7 +294,8 @@ jobs:
         if: contains(inputs.steps, 'firmware')
         run: |
           set -euxo pipefail
-          git clone --quiet --depth 1 https://github.com/qine233/muuefi-odin.git /tmp/muuefi-odin
+          git clone --quiet https://github.com/qine233/muuefi-odin.git /tmp/muuefi-odin
+          git -C /tmp/muuefi-odin checkout --quiet 42e726c3d8493e13ec6c2666b0d84bf17a99c60c
           mkdir -p uefi-odin/Platforms/Xiaomi uefi-odin/Silicium-ACPI/Platforms/Xiaomi
           cp -r /tmp/muuefi-odin/Platforms/Xiaomi/odinPkg uefi-odin/Platforms/Xiaomi/
           cp -r /tmp/muuefi-odin/ACPI/Platforms/Xiaomi/odin uefi-odin/Silicium-ACPI/Platforms/Xiaomi/
