@@ -285,8 +285,8 @@ jobs:
       - uses: actions/checkout@v4
         if: contains(inputs.steps, 'firmware')
         with:
-          repository: none24smu/uefi-zeta
-          ref: zeta
+          repository: UniXNU/uefi-sheng
+          ref: 66421cb7bb5694843aec8de1ca3d1de4c20cca38
           path: uefi-odin
           submodules: recursive
 
